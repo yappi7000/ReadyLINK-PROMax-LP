@@ -122,7 +122,7 @@
 <p>無料体験のみの方は先着枠に含みません。31件目以降は初回から通常価格です。</p>
 </section><details id="apply"><summary><div class="eyebrow">ReadyLINK PRO Max <i>10 / 12</i></div><span>無料体験・先行申込フォームを開く</span><span>フォームを閉じる</span></summary><section>
 <h2>先行申込フォーム</h2>
-<p class="demo">プレビュー用です。架空の情報でお試しください。送信・契約・決済は行われません。</p>
+<p class="demo">現在はメールで先行申込を受け付けています。内容を確認後、メールアプリで送信してください。この申込で有料契約や決済は発生しません。カード情報は入力しないでください。</p>
 <form id="requestForm" autocomplete="off" onsubmit="return false">
 <fieldset><legend>ご希望のプラン（必須・税込）</legend>
 <label class="option"><input type="radio" name="plan" required value="14日間無料体験"> 14日間無料体験<small>0円。体験後の有料契約は別途お申し込みください。</small></label>
@@ -142,13 +142,15 @@
 <p>今回のお支払いは0円です。先着30件の有料契約には、初回有料契約から1年間、特典価格を適用します。月額は13か月目から、年額は2年目から通常価格です。無料体験のみの方は枠に含みません。31件目以降は初回から通常価格です。初回無料体験だけのお申し込みで料金は発生しません。</p>
 <p>有料契約は体験終了後にカード決済を開始し、月ごとまたは年ごとに自動更新します。解約は次回決済日の7日前までにメールまたは公式LINEでご連絡ください。決済後の返品・返金は法令に定める場合を除きお受けできません。</p>
 <button class="back" id="editEntry">入力内容を修正する</button>
-<button disabled>この内容で申し込む（見本）</button><p class="demo">確認画面までの見本です。入力内容は送信されません。</p></div>
+<p class="demo">メールアプリで送信すると、先行申込の手続きができます。ボタンを押しただけでは送信されません。</p>
+<a class="send" id="sendEntry">申込メールを作成する</a>
+<p>メールが開かない場合は、上の申込内容をコピーして <a href="mailto:thank.you.8p@gmail.com">thank.you.8p@gmail.com</a> にお送りください。</p></div>
 </section></details><div style="background:white;padding:1px 18px 18px"><nav><a href="#law">特定商取引法に基づく表記</a><a href="#terms">利用規約・個人情報</a></nav><p style="font-size:13px">カード決済はGMOイプシロンでの導入準備中です。ご相談はLINE（ID：yappi8p）またはメールで承ります。</p></div>
 <section id="law"><div class="eyebrow">ReadyLINK PRO Max <span>11 / 12</span></div><h2>特定商取引法に基づく表記</h2>
 <dl><dt>販売業者</dt><dd>ReadyLINK PRO Max　中田 保之</dd><dt>屋号</dt><dd>Y'sサービス</dd>
 <dt>運営統括責任者</dt><dd>中田 保之</dd>
 <dt>所在地</dt><dd>〒441-8107 愛知県豊橋市南栄町空池62</dd>
-<dt>電話番号</dt><dd><a href="tel:07085047979">070-8504-7979</a><br>平日 9:00〜18:00。現場作業中は折り返しご連絡いたします。</dd>
+<dt>電話番号・受付時間</dt><dd>携帯電話（お問い合わせ優先）<br><a href="tel:07085047979">070-8504-7979</a><br>固定電話　<a href="tel:0532457526">0532-45-7526</a><br>受付時間　平日 9:00〜18:00<br>現場作業中などで電話に出られない場合は、着信を確認次第、折り返しご連絡します。お急ぎの場合は携帯電話またはメールをご利用ください。</dd>
 <dt>メールアドレス</dt><dd><a href="mailto:thank.you.8p@gmail.com">thank.you.8p@gmail.com</a></dd>
 <dt>販売URL</dt><dd><a href="https://yappi7000.github.io/ReadyLINK-PROMax-LP/">https://yappi7000.github.io/ReadyLINK-PROMax-LP/</a></dd>
 <dt>商品名</dt><dd>ReadyLINK PRO Max（生コン打設管理・配車計画Webアプリ利用契約）</dd>
@@ -165,7 +167,6 @@
 <h3>個人情報の取り扱い</h3><p>会社名、お名前、メールアドレス、電話番号、ご質問は、お申し込みの受付やお問い合わせへの回答、サービス開始のご案内に使用します。個人情報に関するお問い合わせは thank.you.8p@gmail.com までお願いします。</p><nav><a href="#apply">申込フォームへ戻る</a><a href="#top">紹介の最初へ ↑</a></nav></section></main>
 <script>
 (()=>{
- if(!location.hash) window.addEventListener('load',()=>document.getElementById('plans').scrollIntoView());
  const panel=document.getElementById('apply');
  document.querySelectorAll('a[href="#apply"]').forEach(a=>a.onclick=()=>{panel.open=true});
  if(location.hash==='#apply') panel.open=true;
@@ -174,9 +175,10 @@
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const data=new FormData(form);
-  const body=['ReadyLINK PRO Max 先行申込（1契約希望）',data.get('plan'),'会社名・屋号：'+data.get('company'),'お名前：'+data.get('person'),'メール：'+data.get('mail'),'電話：'+data.get('phone'),'開始希望時期・質問：'+data.get('note'),'特定商取引法に基づく表記および利用規約に同意しました。'].join('\n');
+  const body=['ReadyLINK PRO Max 先行申込',data.get('plan'),'会社名・屋号：'+data.get('company'),'お名前：'+data.get('person'),'メール：'+data.get('mail'),'電話：'+data.get('phone'),'開始希望時期・質問：'+data.get('note'),'特定商取引法に基づく表記および利用規約に同意しました。'].join('\n');
   document.getElementById('entryText').textContent=body;
 
+  document.getElementById('sendEntry').href='mailto:thank.you.8p@gmail.com?subject='+encodeURIComponent('ReadyLINK PRO Max 先行申込')+'&body='+encodeURIComponent(body);
   form.hidden=true;
   review.hidden=false;
   review.focus();
